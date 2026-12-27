@@ -1,15 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import {
-  ArrowRight,
-  Cpu,
-  Download,
-  HardDrive,
-} from "lucide-react";
+import { ArrowRight, Cpu, Download, HardDrive } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { WindowsIcon } from "@/components/ui/brand-icons";
 import { FadeIn } from "@/components/ui/motion-primitives";
+import { usePreferences } from "@/components/layout/preferences-provider";
+import { UI_COPY } from "@/lib/i18n/dictionaries";
 import { PRODUCT } from "@/lib/constants";
 import type { NormalizedRelease } from "@/lib/github/types";
 
@@ -18,8 +17,11 @@ export function HeroSection({
 }: {
   latestRelease: NormalizedRelease | null;
 }) {
+  const { locale } = usePreferences();
+  const copy = UI_COPY[locale].hero;
+
   return (
-    <section className="relative overflow-hidden border-b border-white/8">
+    <section className="relative overflow-hidden border-b border-border-subtle">
       <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8 lg:pt-20">
         <div className="mx-auto max-w-3xl text-center">
           <FadeIn>
@@ -28,37 +30,37 @@ export function HeroSection({
                 <Link href="/changelog" className="inline-flex">
                   <Badge
                     variant="default"
-                    className="hover:border-[#0078D4]/60 hover:bg-[#0078D4]/18"
+                    className="hover:border-accent/60 hover:bg-accent/16"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#3B9EFF]" />
-                    <span>Latest {latestRelease.version}</span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent-link" />
+                    <span>
+                      {copy.latestPrefix} {latestRelease.version}
+                    </span>
                     <ArrowRight className="h-3 w-3" />
                   </Badge>
                 </Link>
               ) : (
                 <Badge variant="secondary">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#71717A]" />
-                  <span>Windows Desktop Release</span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-fg-muted" />
+                  <span>{copy.fallbackRelease}</span>
                 </Badge>
               )}
-              <Badge variant="outline">Rust-powered</Badge>
-              <Badge variant="outline">Offline-first</Badge>
+              <Badge variant="outline">{copy.rustPowered}</Badge>
+              <Badge variant="outline">{copy.offlineFirst}</Badge>
             </div>
           </FadeIn>
 
           <FadeIn delay={0.05}>
-            <h1 className="mt-6 text-4xl font-semibold tracking-[-0.03em] text-[#F5F5F5] sm:text-6xl sm:leading-[1.06]">
-              Your Personal Cinema.
+            <h1 className="mt-6 text-4xl font-semibold tracking-[-0.03em] text-fg-primary sm:text-6xl sm:leading-[1.06]">
+              {copy.headlineLine1}
               <br />
-              <span className="text-[#A1A1AA]">Without Compromise.</span>
+              <span className="text-fg-secondary">{copy.headlineLine2}</span>
             </h1>
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
-              A powerful, lightweight movie library and video player built
-              entirely with Rust. Your movies, your data, your control.
-              Everything stays local.
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-fg-secondary sm:text-lg">
+              {copy.subtext}
             </p>
           </FadeIn>
 
@@ -67,7 +69,7 @@ export function HeroSection({
               <Button size="lg" asChild className="w-full sm:w-auto">
                 <Link href="/download">
                   <Download className="h-4 w-4" />
-                  <span>Download for Windows</span>
+                  <span>{copy.ctaPrimary}</span>
                 </Link>
               </Button>
               <Button
@@ -77,24 +79,24 @@ export function HeroSection({
                 className="w-full sm:w-auto"
               >
                 <Link href="/features">
-                  <span>Explore Features</span>
+                  <span>{copy.ctaSecondary}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#71717A]">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-fg-muted">
               <span className="inline-flex items-center gap-1.5">
-                <WindowsIcon className="h-3 w-3 text-[#A1A1AA]" />
+                <WindowsIcon className="h-3 w-3 text-fg-secondary" />
                 {PRODUCT.platformShort}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Cpu className="h-3.5 w-3.5 text-[#A1A1AA]" />
-                Built with Rust &amp; libVLC
+                <Cpu className="h-3.5 w-3.5 text-fg-secondary" />
+                {copy.chipRust}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <HardDrive className="h-3.5 w-3.5 text-[#A1A1AA]" />
-                Local SQLite database
+                <HardDrive className="h-3.5 w-3.5 text-fg-secondary" />
+                {copy.chipSqlite}
               </span>
             </div>
           </FadeIn>
@@ -102,11 +104,11 @@ export function HeroSection({
 
         {/* Genuine Application Screenshot Showcase */}
         <FadeIn delay={0.2} y={24} className="mt-12 sm:mt-16">
-          <div className="relative mx-auto max-w-5xl rounded-lg border border-white/12 bg-[#161616] p-1.5 shadow-[0_24px_80px_rgba(0,0,0,0.65)] sm:p-2">
-            <div className="overflow-hidden rounded-[6px] border border-white/8 bg-[#0D0D0D]">
+          <div className="relative mx-auto max-w-5xl rounded-lg border border-border-strong bg-surface-1 p-1.5 shadow-[var(--shadow-showcase)] sm:p-2">
+            <div className="overflow-hidden rounded-[6px] border border-border-subtle bg-[#0D0D0D]">
               <Image
                 src="/screenshots/screenshot-1.png"
-                alt="Fluent Media Player video playback window with episode playlist sidebar and seekbar hover thumbnail preview"
+                alt={copy.screenshotAlt}
                 width={1200}
                 height={816}
                 priority
@@ -115,9 +117,8 @@ export function HeroSection({
               />
             </div>
           </div>
-          <p className="mt-3 text-center text-xs text-[#71717A]">
-            Actual application screenshot — playback view with live seekbar
-            thumbnail preview and episode playlist sidebar.
+          <p className="mt-3 text-center text-xs text-fg-muted">
+            {copy.screenshotCaption}
           </p>
         </FadeIn>
       </div>

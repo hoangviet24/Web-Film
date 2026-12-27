@@ -15,9 +15,14 @@ const inter = Inter({
 
 const siteUrl = getSiteUrl();
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('fmp-theme');var m=t==='light'||t==='dark'||t==='system'?t:'dark';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.setAttribute('data-theme',d?'dark':'light');r.style.colorScheme=d?'dark':'light';var l=localStorage.getItem('fmp-locale');if(l==='vi'||l==='en'){r.lang=l;}}catch(e){}})();`;
+
 export const viewport: Viewport = {
-  themeColor: "#0D0D0D",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F5F6F8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D0D0D" },
+  ],
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
 };
@@ -77,15 +82,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} dark`}>
-      <body className="flex min-h-screen flex-col bg-[#0D0D0D] text-[#F5F5F5]">
+    <html lang="en" className={`${inter.variable} dark`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="flex min-h-screen flex-col bg-bg-base text-fg-primary">
         <Providers>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#0078D4] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
-          >
-            Skip to main content
-          </a>
           <Navbar />
           <main id="main-content" className="flex-1">
             {children}
