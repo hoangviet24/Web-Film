@@ -1,18 +1,39 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
-import { FOOTER_LINKS, PRODUCT } from "@/lib/constants";
+import { PRODUCT } from "@/lib/constants";
 import { Separator } from "@/components/ui/separator";
+import { usePreferences } from "@/components/layout/preferences-provider";
+import { UI_COPY } from "@/lib/i18n/dictionaries";
 
 export function Footer() {
+  const { locale } = usePreferences();
+  const copy = UI_COPY[locale].footer;
+
+  const productLinks = [
+    { label: copy.links.overview, href: "/" },
+    { label: copy.links.features, href: "/features" },
+    { label: copy.links.download, href: "/download" },
+    { label: copy.links.changelog, href: "/changelog" },
+  ];
+
+  const projectLinks = [
+    { label: copy.links.about, href: "/about", external: false },
+    { label: copy.links.privacy, href: "/privacy", external: false },
+    { label: copy.links.repo, href: PRODUCT.repoUrl, external: true },
+    { label: copy.links.releases, href: PRODUCT.releasesUrl, external: true },
+  ];
+
   return (
-    <footer className="border-t border-white/8 bg-[#0D0D0D]">
+    <footer className="border-t border-border-subtle bg-bg-base">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 text-[#F5F5F5]"
+              className="inline-flex items-center gap-2.5 text-fg-primary"
             >
               <Image
                 src="/images/logo-transparent.png"
@@ -25,26 +46,22 @@ export function Footer() {
                 {PRODUCT.name}
               </span>
             </Link>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#A1A1AA]">
-              {PRODUCT.subtitle} An independent, local-first Windows x64 movie
-              library and video player written in Rust with libVLC and SQLite.
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-fg-secondary">
+              {copy.tagline}
             </p>
-            <p className="mt-3 text-xs text-[#71717A]">
-              Declared under the MIT License in source metadata. UI icons by
-              Heroicons (MIT). Media decoding powered by libVLC (LGPL).
-            </p>
+            <p className="mt-3 text-xs text-fg-muted">{copy.licenseNote}</p>
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#F5F5F5]">
-              Product
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-fg-primary">
+              {copy.productHeading}
             </h2>
             <ul className="mt-4 space-y-2.5">
-              {FOOTER_LINKS.product.map((link) => (
+              {productLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-[#A1A1AA] transition-colors hover:text-[#F5F5F5]"
+                    className="text-sm text-fg-secondary transition-colors hover:text-fg-primary"
                   >
                     {link.label}
                   </Link>
@@ -54,26 +71,26 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#F5F5F5]">
-              Project
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-fg-primary">
+              {copy.projectHeading}
             </h2>
             <ul className="mt-4 space-y-2.5">
-              {FOOTER_LINKS.project.map((link) => (
+              {projectLinks.map((link) => (
                 <li key={link.href}>
-                  {"external" in link && link.external ? (
+                  {link.external ? (
                     <a
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm text-[#A1A1AA] transition-colors hover:text-[#F5F5F5]"
+                      className="inline-flex items-center gap-1.5 text-sm text-fg-secondary transition-colors hover:text-fg-primary"
                     >
                       <span>{link.label}</span>
-                      <ExternalLink className="h-3 w-3 text-[#71717A]" />
+                      <ExternalLink className="h-3 w-3 text-fg-muted" />
                     </a>
                   ) : (
                     <Link
                       href={link.href}
-                      className="text-sm text-[#A1A1AA] transition-colors hover:text-[#F5F5F5]"
+                      className="text-sm text-fg-secondary transition-colors hover:text-fg-primary"
                     >
                       {link.label}
                     </Link>
@@ -86,15 +103,14 @@ export function Footer() {
 
         <Separator className="my-8" />
 
-        <div className="flex flex-col items-start justify-between gap-3 text-xs text-[#71717A] sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-3 text-xs text-fg-muted sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {PRODUCT.name}. Open-source desktop
-            software by{" "}
+            © {new Date().getFullYear()} {PRODUCT.name}. {copy.creditPrefix}{" "}
             <a
               href={PRODUCT.authorUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#A1A1AA] underline-offset-4 hover:text-[#F5F5F5] hover:underline"
+              className="text-fg-secondary underline-offset-4 hover:text-fg-primary hover:underline"
             >
               {PRODUCT.authorHandle}
             </a>

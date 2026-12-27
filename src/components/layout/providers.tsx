@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { MotionConfig } from "motion/react";
+import { PreferencesProvider } from "@/components/layout/preferences-provider";
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return <PreferencesProvider>{children}</PreferencesProvider>;
 }

@@ -1,18 +1,21 @@
+"use client";
+
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeSanitize from "rehype-sanitize";
+import { usePreferences } from "@/components/layout/preferences-provider";
+import { UI_COPY } from "@/lib/i18n/dictionaries";
 
 export function MarkdownNotes({ markdown }: { markdown: string }) {
+  const { locale } = usePreferences();
+  const emptyText = UI_COPY[locale].changelogPage.noNotes;
+
   if (!markdown.trim()) {
-    return (
-      <p className="text-sm italic text-[#71717A]">
-        No release notes were provided for this release.
-      </p>
-    );
+    return <p className="text-sm italic text-fg-muted">{emptyText}</p>;
   }
 
   return (
-    <div className="prose prose-invert prose-sm release-markdown">
+    <div className="prose prose-sm dark:prose-invert release-markdown">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeSanitize]}

@@ -4,6 +4,8 @@ import * as React from "react";
 import { Download, Loader2 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { usePreferences } from "@/components/layout/preferences-provider";
+import { UI_COPY } from "@/lib/i18n/dictionaries";
 
 export function ReleaseDownloadLink({
   href,
@@ -16,6 +18,8 @@ export function ReleaseDownloadLink({
   variant?: "default" | "secondary";
   className?: string;
 }) {
+  const { locale } = usePreferences();
+  const startingLabel = UI_COPY[locale].downloadPage.startingDownload;
   const [starting, setStarting] = React.useState(false);
 
   const handleClick = () => {
@@ -39,7 +43,7 @@ export function ReleaseDownloadLink({
       ) : (
         <Download className="h-4 w-4" />
       )}
-      <span>{starting ? "Starting download..." : label}</span>
+      <span>{starting ? startingLabel : label}</span>
     </a>
   );
 }

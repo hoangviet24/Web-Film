@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function ChangelogLoading() {
   return (
     <div>
-      <section className="border-b border-white/8 bg-[#111111]/60">
+      <section className="border-b border-border-subtle bg-bg-elevated/70">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <Skeleton className="h-6 w-24 rounded-full" />
           <Skeleton className="mt-4 h-12 w-72" />
