@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  --color-bg-base: #0d0d0d;
+  --color-bg-elevated: #111111;
+  --color-bg-subtle: #161616;
+
+  --color-surface-1: #1c1c1c;
+  --color-surface-2: #202020;
+  --color-surface-3: #262626;
+
+  --color-accent: #0078d4;
+  --color-accent-hover: #1084d8;
+  --color-accent-muted: rgba(0, 120, 212, 0.14);
+
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+
+  --font-sans: var(--font-inter), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #0d0d0d;
+  --foreground: #f5f5f5;
+}
+
+html {
+  background-color: #0d0d0d;
+  color: #f5f5f5;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0d0d0d;
+  color: #f5f5f5;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(0, 120, 212, 0.35);
+  color: #f5f5f5;
+}
+
+:focus-visible {
+  outline: 2px solid #0078d4;
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbars matching Fluent Dark */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border: 2px solid #0d0d0d;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Prose overrides for sanitized GitHub Markdown release notes */
+.release-markdown {
+  color: #d4d4d8;
+  max-width: none;
+}
+
+.release-markdown h1,
+.release-markdown h2,
+.release-markdown h3,
+.release-markdown h4 {
+  color: #f5f5f5;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.release-markdown h2 {
+  font-size: 1.25rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.release-markdown h3 {
+  font-size: 1.05rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.release-markdown h4 {
+  font-size: 0.95rem;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.release-markdown a {
+  color: #3b9eff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.release-markdown code {
+  color: #f5f5f5;
+  background-color: #202020;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+.release-markdown code::before,
+.release-markdown code::after {
+  content: none;
+}
+
+.release-markdown pre {
+  background-color: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  overflow-x: auto;
+}
+
+.release-markdown table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.release-markdown th,
+.release-markdown td {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.release-markdown th {
+  background-color: #161616;
+  color: #f5f5f5;
+  font-weight: 500;
+}
+
+.release-markdown blockquote {
+  border-left: 2px solid #0078d4;
+  background-color: rgba(0, 120, 212, 0.06);
+  padding: 0.65rem 1rem;
+  border-radius: 0 0.375rem 0.375rem 0;
+  color: #d4d4d8;
+  font-style: normal;
+}
+
+.release-markdown strong {
+  color: #f5f5f5;
+  font-weight: 600;
+}
