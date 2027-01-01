@@ -4,6 +4,8 @@ import "./globals.css";
 import { Providers } from "@/components/layout/providers";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildWebSiteJsonLd, isProductionDeployment } from "@/lib/seo";
 import { PRODUCT } from "@/lib/constants";
 import { getSiteUrl } from "@/lib/utils";
 
@@ -14,6 +16,7 @@ const inter = Inter({
 });
 
 const siteUrl = getSiteUrl();
+const allowIndex = isProductionDeployment();
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('fmp-theme');var m=t==='light'||t==='dark'||t==='system'?t:'dark';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.setAttribute('data-theme',d?'dark':'light');r.style.colorScheme=d?'dark':'light';var l=localStorage.getItem('fmp-locale');if(l==='vi'||l==='en'){r.lang=l;}}catch(e){}})();`;
 
@@ -30,50 +33,55 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${PRODUCT.name} — Your Personal Cinema`,
+    default: `${PRODUCT.name} — Free Windows Media Player & Local Movie Library`,
     template: `%s | ${PRODUCT.name}`,
   },
-  description: PRODUCT.tagline,
+  description:
+    "Fluent Media Player is a free, local-first Windows media player and movie library manager built in Rust with embedded libVLC, SQLite, subtitles, and a portable edition.",
   applicationName: PRODUCT.name,
   keywords: [
     "Fluent Media Player",
-    "Windows video player",
+    "Fluent Media Player download",
+    "free Windows media player",
+    "local video library manager",
+    "Windows movie library software",
     "Rust media player",
-    "local movie library",
+    "offline video player for Windows",
+    "Windows movie collection manager",
+    "portable Windows video player",
+    "video player with subtitle support",
+    "Windows media player alternative",
     "libVLC",
-    "SQLite",
-    "offline media player",
-    "Windows 11",
   ],
   authors: [{ name: PRODUCT.authorHandle, url: PRODUCT.authorUrl }],
+  creator: PRODUCT.authorHandle,
+  publisher: PRODUCT.name,
+  category: "multimedia",
   openGraph: {
     type: "website",
     siteName: PRODUCT.name,
-    title: `${PRODUCT.name} — Your Personal Cinema`,
-    description: PRODUCT.tagline,
-    url: siteUrl,
-    images: [
-      {
-        url: "/screenshots/screenshot-1.png",
-        width: 1200,
-        height: 800,
-        alt: "Fluent Media Player playback interface on Windows",
-      },
-    ],
+    locale: "en_US",
+    alternateLocale: ["vi_VN"],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${PRODUCT.name} — Your Personal Cinema`,
-    description: PRODUCT.tagline,
-    images: ["/screenshots/screenshot-1.png"],
   },
-  alternates: {
-    canonical: "/",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: allowIndex
+    ? {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      }
+    : {
+        index: false,
+        follow: false,
+      },
 };
 
 export default function RootLayout({
@@ -85,6 +93,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} dark`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <JsonLd data={buildWebSiteJsonLd()} />
       </head>
       <body className="flex min-h-screen flex-col bg-bg-base text-fg-primary">
         <Providers>
