@@ -12,11 +12,11 @@ import {
 import { usePreferences } from "@/components/layout/preferences-provider";
 import { UI_COPY } from "@/lib/i18n/dictionaries";
 
-const SCREENSHOT_PATHS = [
-  "/screenshots/screenshot-1.png",
-  "/screenshots/screenshot-2.png",
-  "/screenshots/library-hero.png",
-  "/screenshots/screenshot-3.png",
+const SCREENSHOT_ASSETS = [
+  { src: "/screenshots/screenshot-1.png", width: 1173, height: 810 },
+  { src: "/screenshots/screenshot-2.png", width: 1175, height: 804 },
+  { src: "/screenshots/library-hero.png", width: 1174, height: 805 },
+  { src: "/screenshots/screenshot-3.png", width: 945, height: 505 },
 ] as const;
 
 export function ScreenshotGallery() {
@@ -26,9 +26,9 @@ export function ScreenshotGallery() {
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
       {shots.map((shot, idx) => {
-        const src = SCREENSHOT_PATHS[idx] ?? SCREENSHOT_PATHS[0];
+        const asset = SCREENSHOT_ASSETS[idx] ?? SCREENSHOT_ASSETS[0];
         return (
-          <Dialog key={src}>
+          <Dialog key={asset.src}>
             <DialogTrigger asChild>
               <button
                 type="button"
@@ -36,7 +36,7 @@ export function ScreenshotGallery() {
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border-subtle bg-[#0D0D0D]">
                   <Image
-                    src={src}
+                    src={asset.src}
                     alt={shot.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 560px"
@@ -62,10 +62,10 @@ export function ScreenshotGallery() {
               <DialogDescription>{shot.description}</DialogDescription>
               <div className="overflow-hidden rounded-md border border-border-subtle bg-[#0D0D0D]">
                 <Image
-                  src={src}
+                  src={asset.src}
                   alt={shot.title}
-                  width={1200}
-                  height={816}
+                  width={asset.width}
+                  height={asset.height}
                   className="h-auto max-h-[72vh] w-full object-contain"
                 />
               </div>

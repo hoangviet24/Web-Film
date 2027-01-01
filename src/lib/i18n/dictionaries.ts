@@ -44,7 +44,7 @@ export const UI_COPY = {
       headlineLine1: "Your Personal Cinema.",
       headlineLine2: "Without Compromise.",
       subtext:
-        "A powerful, lightweight movie library and video player built entirely with Rust. Your movies, your data, your control. Everything stays local.",
+        "Fluent Media Player is a free, lightweight local movie library manager and offline video player for Windows 10/11 built entirely with Rust. Your movies, your data, your control — available in Installer and Portable editions.",
       ctaPrimary: "Download for Windows",
       ctaSecondary: "Explore Features",
       chipRust: "Built with Rust & libVLC",
@@ -288,7 +288,7 @@ export const UI_COPY = {
     cta: {
       title: "Your next movie night starts here.",
       description:
-        "Choose the standard Windows Installer or extract-and-run Portable package directly from official GitHub Releases.",
+        "Download the free Windows Installer or the portable Windows video player ZIP directly from official GitHub Releases — no account or subscription required.",
       button: "Get Fluent Media Player",
       latestRelease: "Latest release:",
       hostedOnGithub: "Releases hosted on GitHub",

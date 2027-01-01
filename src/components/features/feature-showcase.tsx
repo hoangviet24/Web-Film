@@ -25,9 +25,9 @@ import { usePreferences } from "@/components/layout/preferences-provider";
 import { UI_COPY } from "@/lib/i18n/dictionaries";
 
 const ROW_IMAGES = [
-  "/screenshots/library-hero.png",
-  "/screenshots/screenshot-2.png",
-  "/screenshots/screenshot-3.png",
+  { src: "/screenshots/library-hero.png", width: 1174, height: 805 },
+  { src: "/screenshots/screenshot-2.png", width: 1175, height: 804 },
+  { src: "/screenshots/screenshot-3.png", width: 945, height: 505 },
 ] as const;
 
 const ROW_ICONS = [
@@ -87,10 +87,10 @@ export function FeatureShowcase() {
                     <div className="overflow-hidden rounded-lg border border-border-subtle bg-surface-1 p-1.5">
                       <div className="overflow-hidden rounded-[6px] border border-border-subtle bg-[#0D0D0D]">
                         <Image
-                          src={image}
+                          src={image.src}
                           alt={row.imageAlt}
-                          width={1200}
-                          height={800}
+                          width={image.width}
+                          height={image.height}
                           sizes="(max-width: 1024px) 100vw, 560px"
                           className="h-auto w-full object-cover"
                         />

@@ -109,8 +109,8 @@ export function HeroSection({
               <Image
                 src="/screenshots/screenshot-1.png"
                 alt={copy.screenshotAlt}
-                width={1200}
-                height={816}
+                width={1173}
+                height={810}
                 priority
                 sizes="(max-width: 1024px) 100vw, 1024px"
                 className="h-auto w-full object-cover"
